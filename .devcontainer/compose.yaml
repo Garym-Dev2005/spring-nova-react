@@ -131,6 +131,20 @@ services:
     volumes:
       - ../.local/emulator:/home/vscode/.aws/emulator:z
 
+  # Plain-HTTP DynamoDB for NoSQL Workbench data modeling (Workbench's
+  # "DynamoDB local" connection can't use the emulator's HTTPS/custom CA).
+  # From the host: http://localhost:8000. From the app container: http://dynamodb-local:8000
+  dynamodb-local:
+    image: docker.io/amazon/dynamodb-local:latest
+    restart: unless-stopped
+    user: root
+    command: ["-jar", "DynamoDBLocal.jar", "-sharedDb", "-dbPath", "/data"]
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ddb-data:/data
+
 volumes:
   pgdata:
   mise-data:
+  ddb-data:

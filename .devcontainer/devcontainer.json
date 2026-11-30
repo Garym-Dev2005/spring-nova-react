@@ -23,6 +23,7 @@
   "forwardPorts": [5173, 8080],
   "portsAttributes": {
     "9297": { "label": "AWS Emulator (HTTPS)" },
+    "8000": { "label": "DynamoDB Local (HTTP)" },
     "5173": { "label": "Vite" },
     "8080": { "label": "Java app" }
   },

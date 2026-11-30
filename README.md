@@ -78,6 +78,7 @@ Tests commit their data so you can inspect it afterwards with `psql -h db-test -
 - **Security** is stateless JWT (HS256). The app won't start without `JWT_SECRET` (at least 32 bytes). Compose supplies a dev-only value.
 - **Config files** are `application.properties`, not YAML.
 - **AWS emulator** is at `https://127.0.0.1:9297` inside the container. It generates a new CA and credentials on each start, and the container trusts them automatically.
+- **DynamoDB Local** (`dynamodb-local`, persistent volume) is at `http://localhost:8000` on the host and `http://dynamodb-local:8000` in the container. For NoSQL Workbench: Operation builder > Add connection > DynamoDB local > port 8000. CLI: `AWS_ACCESS_KEY_ID=x AWS_SECRET_ACCESS_KEY=x aws dynamodb list-tables --endpoint-url http://localhost:8000`. It is separate from the AWS emulator because Workbench can't use the emulator's HTTPS/custom CA.
 - **Changing `compose.yaml`:** `devc-up` doesn't pick up changes. Run `source .local/lib/common.sh; compose down`, then `devc-up`.
 
 ## Troubleshooting
