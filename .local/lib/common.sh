@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 COMPOSE_FILE="$ROOT/.devcontainer/compose.yaml"
 DEFAULT_PROJECT="react-java-dev"
-DEVCONTAINERS_CLI_VERSION="0.91.0"
+DEVCONTAINERS_CLI_VERSION="0.92.0"
 
 # compose.yaml mounts the workspace using this variable.
 export LOCAL_WORKSPACE_FOLDER_BASENAME="$(basename "$ROOT")"
