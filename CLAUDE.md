@@ -24,7 +24,9 @@ Everything runs through Podman; use the scripts, not `docker`/`podman compose` d
 
 **Networking.** `aws-emulator` joins the `app` container's network namespace (`network_mode: service:app`), so it is at `https://127.0.0.1:9297` (required for S3 path-style and the cert). Consequently `app` must NOT `depends_on` it (cycle), and `devcontainer up --remove-existing-container` fails — use `compose down` then `devc-up`. **`devc-up` does not pick up `compose.yaml` changes**: run `source .local/lib/common.sh; compose down` first, then `devc-up`.
 
-**AWS/Java trust.** The emulator makes a new CA/credentials each start (shared via the `emulator-data` volume). `postStartCommand` (`.devcontainer/scripts/emulator-trust.sh`) waits for it and builds a merged JDK truststore (default CAs + emulator CA) referenced by `JAVA_TOOL_OPTIONS`. AWS env vars come from `compose.yaml`.
+**Corporate TLS inspection (Zscaler etc.).** Image builds fail with `curl: (60)` unless the proxy root CA is trusted. Put the root CA(s) as `*.crt` in `.devcontainer/certs/` (gitignored); both Dockerfiles `COPY` them into the system trust store (empty dir = no-op). The emulator build context is `.devcontainer/` for this reason. Build secrets/mounts aren't usable: `podman compose` delegates to `docker-compose` with the classic builder, which lacks BuildKit secrets.
+
+**AWS/Java trust.** The emulator makes a new CA/credentials each start (shared via the `emulator-data` volume). `postStartCommand` (`.devcontainer/scripts/emulator-trust.sh`) waits for it and builds a merged JDK truststore (default CAs + emulator CA + corporate CAs from `.devcontainer/certs`) referenced by `JAVA_TOOL_OPTIONS`. AWS env vars come from `compose.yaml`.
 
 **Two databases.** Dev app uses `db:5432/app` (persistent). Tests use the `test` Spring profile → `db-test:5432/app_test` (tmpfs, lost on stop). Do not set `SPRING_DATASOURCE_*` env vars in compose: env outranks properties files and would send tests to the dev DB.
 

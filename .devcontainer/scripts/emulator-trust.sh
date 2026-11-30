@@ -30,5 +30,18 @@ if command -v keytool >/dev/null; then
     -destkeystore "$OUT" -deststoretype PKCS12 -deststorepass changeit >/dev/null
   env -u JAVA_TOOL_OPTIONS keytool -importcert -noprompt -alias aws-emulator -file "$DIR/ca.pem" \
     -keystore "$OUT" -storetype PKCS12 -storepass changeit >/dev/null
+  # Corporate TLS-inspection CAs baked into the image (see .devcontainer/certs).
+  # keytool imports only the first cert of a PEM file, so split bundles first.
+  SPLIT="$(mktemp -d)"
+  for f in /usr/local/share/ca-certificates/corp/*.crt; do
+    [ -s "$f" ] || continue
+    awk -v d="$SPLIT" -v b="$(basename "$f")" '/BEGIN CERT/{n++} {print > (d "/" b "." n ".pem")}' "$f"
+  done
+  for c in "$SPLIT"/*.pem; do
+    [ -e "$c" ] || continue
+    env -u JAVA_TOOL_OPTIONS keytool -importcert -noprompt -alias "corp-$(basename "$c")" -file "$c" \
+      -keystore "$OUT" -storetype PKCS12 -storepass changeit >/dev/null
+  done
+  rm -rf "$SPLIT"
 fi
 echo "AWS Emulator ready at https://127.0.0.1:$PORT (trust store: $OUT)"

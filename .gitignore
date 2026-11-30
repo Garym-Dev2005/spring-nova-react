@@ -371,3 +371,7 @@ $RECYCLE.BIN/
 
 # AWS Emulator per-run CA/credentials (bind-mounted from the devcontainer)
 .local/emulator/
+
+# Corporate TLS-inspection root CA(s) for devcontainer builds (local only)
+.devcontainer/certs/*
+!.devcontainer/certs/.gitkeep

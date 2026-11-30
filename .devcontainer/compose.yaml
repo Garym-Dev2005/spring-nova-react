@@ -105,7 +105,8 @@ services:
 
   aws-emulator:
     build:
-      context: ./emulator
+      context: .
+      dockerfile: emulator/Dockerfile
     # Join the app container's network namespace: the emulator is then at
     # 127.0.0.1:9297 (required for S3 path-style + the cert's address).
     network_mode: "service:app"

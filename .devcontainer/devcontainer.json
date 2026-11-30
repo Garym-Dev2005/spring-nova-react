@@ -13,13 +13,6 @@
     "source=${localEnv:HOME}/.ssh,target=/home/vscode/.ssh,type=bind,readonly"
   ],
 
-  "features": {
-    "ghcr.io/devcontainers/features/aws-cli:1": {},
-    "ghcr.io/duduribeiro/devcontainer-features/neovim:1": {
-      "version": "stable" // or "nightly"
-    }
-  },
-
   // Install the tools pinned in mise.toml (Java, Node, Gradle, lefthook).
   "postCreateCommand": "mise trust && mise install",
 
