@@ -2,7 +2,7 @@
   "name": "React + Java (Podman)",
   "dockerComposeFile": "compose.yaml",
   "service": "app",
-  "runServices": ["app", "db", "db-test", "aws-emulator"],
+  "runServices": ["app", "db", "db-test", "aws-emulator", "dynamodb-local"],
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "remoteUser": "vscode",
   "updateRemoteUserUID": false,

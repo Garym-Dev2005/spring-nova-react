@@ -47,40 +47,42 @@ class ItemController(
         @RequestParam(required = false) before: UUID?,
         @RequestParam(defaultValue = "$DEFAULT_PAGE_SIZE") @Min(1) @Max(MAX_PAGE_SIZE.toLong()) size: Int,
     ): CollectionModel<EntityModel<ItemResponse>> {
-        val page = items.list(cursor, before, size)
-        val model = CollectionModel.of(page.items.map(assembler::toModel))
-        model.add(
-            pageLink(null, null, size).withRel(IanaLinkRelations.FIRST),
-            pageLink(
-                if (cursor != null) "cursor" else "before",
-                cursor ?: before,
-                size,
-            ).withSelfRel(),
-        )
-        page.prevCursor?.let { model.add(pageLink("before", it, size).withRel(IanaLinkRelations.PREV)) }
-        page.nextCursor?.let { model.add(pageLink("cursor", it, size).withRel(IanaLinkRelations.NEXT)) }
-        return model
+//        val page = items.list(cursor, before, size)
+//        val model = CollectionModel.of(page.items.map(assembler::toModel))
+//        model.add(
+//            pageLink(null, null, size).withRel(IanaLinkRelations.FIRST),
+//            pageLink(
+//                if (cursor != null) "cursor" else "before",
+//                cursor ?: before,
+//                size,
+//            ).withSelfRel(),
+//        )
+//        page.prevCursor?.let { model.add(pageLink("before", it, size).withRel(IanaLinkRelations.PREV)) }
+//        page.nextCursor?.let { model.add(pageLink("cursor", it, size).withRel(IanaLinkRelations.NEXT)) }
+//        return model
+
+        TODO("list not implemented")
     }
 
     @GetMapping("/{id}")
     @Operation(summary = "Get an item by id")
     fun get(
         @PathVariable id: UUID,
-    ): EntityModel<ItemResponse> = assembler.toModel(items.get(id))
+    ): EntityModel<ItemResponse> = TODO("get not implemented") // assembler.toModel(items.get(id))
 
     @PostMapping
     @Operation(summary = "Create an item")
     @ResponseStatus(HttpStatus.CREATED)
     fun create(
         @Valid @RequestBody request: CreateItemRequest,
-    ): EntityModel<ItemResponse> = assembler.toModel(items.create(request))
+    ): EntityModel<ItemResponse> = TODO("create not implemented") // assembler.toModel(items.create(request))
 
     @DeleteMapping("/{id}")
     @Operation(summary = "Delete an item")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     fun delete(
         @PathVariable id: UUID,
-    ) = items.delete(id)
+    ): Nothing = TODO("delete not implemented") // items.delete(id)
 
     private fun pageLink(
         param: String?,

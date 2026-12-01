@@ -14,5 +14,4 @@ import org.springframework.test.context.ActiveProfiles
 @SpringBootTest
 @AutoConfigureMockMvc
 @ActiveProfiles("test")
-@Import(TestDatabaseReset::class, TestUsers::class)
 annotation class IntegrationTest
